@@ -205,6 +205,7 @@ public class GameFrame extends ApplicationAdapter{
     		int sX = Gdx.input.getX();
     		int sY = Gdx.input.getY();
     		if(sX >= coordsSB[0] && sX <= coordsSB[2] && sY >= coordsSB[1] && sY <= coordsSB[3]) {
+                GameServer.partieCommence = true ; // empêcher les joueurs de se connecter quand la partie commence
     			game.canPlay = true;	// pour empêcher le lancement updateGame() avec le bouton start
     			Chrono.running = true;	// permettre le lancement du timer
     	    	game.infectPlayers();	// infecte les joueurs au lancement
