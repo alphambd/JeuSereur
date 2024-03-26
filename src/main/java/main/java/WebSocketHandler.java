@@ -22,14 +22,14 @@ public class WebSocketHandler{
     private Timer timer;
     
     @OnWebSocketConnect
-    public void onConnect(Session user) throws Exception {
+    public void onConnect(Session user) {
         if(!GameServer.partieCommence) {
             System.out.println("New connection: " + user.getRemoteAddress());
             this.session = user;
             this.playerId = user.getRemoteAddress().toString();
             GameServer.clients.put(playerId, this);
             // Créer un nouveau joueur et l'ajouter à la liste des joueurs
-            Player player = new Player(r.nextInt(IConfig.LARGEUR_FENETRE / 2) - (int) (IConfig.LARGEUR_FENETRE / 2), r.nextInt(IConfig.LONGUEUR_FENETRE / 2) - (IConfig.LONGUEUR_FENETRE / 2) + 100, IConfig.SPEED);
+            Player player = new Player(r.nextInt(IConfig.LARGEUR_FENETRE / 2) - (IConfig.LARGEUR_FENETRE / 2), r.nextInt(IConfig.LONGUEUR_FENETRE / 2) - (IConfig.LONGUEUR_FENETRE / 2) + 100, IConfig.SPEED);
             GameServer.players.put(playerId, player);
 
             //GameServer.gameFrame.actualiseJoueurs(GameServer.players);
@@ -70,7 +70,7 @@ public class WebSocketHandler{
     
     @OnWebSocketMessage
     public void onMessage(Session session, String message) {
-    	// Handle incoming text messages
+        // Handle incoming text messages
         //System.out.println("Received message: " + message);
 
         // Convertir la chaîne JSON en objet JSONObject
@@ -79,16 +79,11 @@ public class WebSocketHandler{
         // Extraire les valeurs d'angle et de distance avec les décimales
         double angle = jsonObject.getDouble("angle");
         double distance = jsonObject.getDouble("distance");
-        
+
         //System.out.println("\n\n\nplayerID " + session.getRemoteAddress().toString() + "\n\n\n") ;
 
         // Utiliser les valeurs extraites pour déplacer le joueur
         GameServer.players.get(session.getRemoteAddress().toString()).move(angle, distance);
 
     }
-    
-    public org.eclipse.jetty.websocket.api.Session getSession(){
-    	return session ; 
-    }
-    
 }
