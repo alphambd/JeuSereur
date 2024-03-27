@@ -5,9 +5,9 @@ document.addEventListener("DOMContentLoaded", function () {
         mode: "static",
         position: { top: "80%", left: "50%" },
         color: "#000000",
-        restOpacity: 0.5, // Réduisez l'opacité du joystick lorsqu'il est inactif pour plus de fluidité
-        fadeTime: 250, // Réduisez le temps de transition pour une réponse plus rapide
-        threshold: 0.04 // Ajustez le seuil pour une sensibilité optimale
+        restOpacity: 0.5, 
+        fadeTime: 250, 
+        threshold: 0.04 
     });
     // Se connecte à la websocket du serveur une seule fois à l'ouverture de la page
     const socket = new WebSocket("ws://" + window.location.hostname + ":" + window.location.port +"/ws");
