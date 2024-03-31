@@ -121,38 +121,29 @@ public class Player {
     }
 
     public boolean verifCollisionMur(int newX, int newY) {
-    	if((GameFrame.murHaut.intersects(getX(), newY, getRadius(), getRadius()) ||
-    		GameFrame.murBas.intersects(getX(), newY, getRadius(), getRadius()) ) && 
-    		(GameFrame.murDroit.intersects(newX, getY(), getRadius(), getRadius()) || 
-    		GameFrame.murGauche.intersects(newX, getY(), getRadius(),getRadius())
-        	)) {
-    		return true;
-    	}
-    	
-    	else{ 
-	    	for (Rectangle2D mur : GameFrame.murs) {
-	    		// Collision détectée
-	    		// Teste avec les deux nouvelles coordonnees d'abord
-		        if(mur.intersects(newX, newY, getRadius(),getRadius())) {
-		        	// Teste chacun des coordonnées comme ça l'autre peut avoir une nouvelle valeur
-		        	// si ça ne rentre pas dans l'obstacle (ça rend le déplacement plus fluide)
-		        	if (mur.intersects(newX, getY(), getRadius(), getRadius())) {
-		    			if(mur.intersects(getX(), newY, getRadius(), getRadius())) {
-		    				return true ;
-		    			}else {
-		    				y = newY;
-		    				return true;
-		    			}
-		    		}else {
-	        			x = newX ;
-	    				return true;	
-		    		}
-		        }
-		        
-	        }
-    	}
-        return false;
+    	double plusProcheX,plusProcheY,distanceX,distanceY,distance;
+        for (Rectangle2D mur : GameFrame.murs) {
+            plusProcheX = borne(newX, mur.getMinX(), mur.getMaxX());
+            plusProcheY = borne(newY, mur.getMinY(), mur.getMaxY());
+            distanceX = newX - plusProcheX;
+            distanceY = newY - plusProcheY;
+            distance = Math.sqrt(distanceX * distanceX + distanceY * distanceY);
+
+            if (distance <= getRadius()) {
+                return true;
+            }
+        }
+        
+        x = newX;
+        y = newY;
+        return false; 
     }
+
+    
+    private double borne(double valeur, double min, double max) {
+        return Math.max(min, Math.min(max, valeur));
+    }
+
 
     /**
      * Calculer la ndistance entre autrePlayer et le player acutel
