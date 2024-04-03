@@ -68,8 +68,25 @@ public class GameFrame extends ApplicationAdapter{
 	     // initialisation de la police
 	    font = new BitmapFont();
         font.getRegion().getTexture().setFilter(Texture.TextureFilter.Linear, Texture.TextureFilter.Linear);
+
+        new Thread(() -> simulateBots()).start();
     }
-    
+
+
+    private void simulateBots() {
+        while (true) {
+            for (Player bot : game.getPlayers().values()) {
+                double randomAngle = Math.random() * 360;
+                bot.move(randomAngle, 1);
+            }
+
+            try {
+                Thread.sleep(50);
+            } catch (InterruptedException e) {
+                e.printStackTrace();
+            }
+        }
+    }
     
     @Override
     public void render () {

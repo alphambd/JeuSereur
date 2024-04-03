@@ -29,7 +29,8 @@ public class WebSocketHandler{
             this.playerId = user.getRemoteAddress().toString();
             GameServer.clients.put(playerId, this);
             // Créer un nouveau joueur et l'ajouter à la liste des joueurs
-            Player player = new Player(r.nextInt(IConfig.LARGEUR_FENETRE / 2) - (int) (IConfig.LARGEUR_FENETRE / 2), r.nextInt(IConfig.LONGUEUR_FENETRE / 2) - (IConfig.LONGUEUR_FENETRE / 2) + 100, IConfig.SPEED);
+
+            Player player = new Player(r.nextInt(IConfig.LARGEUR_FENETRE / 2 + 590) - (int) (IConfig.LARGEUR_FENETRE / 2) + 30, r.nextInt(IConfig.LONGUEUR_FENETRE / 2 + 260) - (int) (IConfig.LONGUEUR_FENETRE / 2) + 110, IConfig.SPEED);
             GameServer.players.put(playerId, player);
 
             JSONObject jsonObj = new JSONObject();
