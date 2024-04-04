@@ -104,14 +104,11 @@ public class Player {
                 return; // Sortir de la méthode après avoir détecté une collision
             }
         }
-        
-        
-        
-        
-        
+
    
         if (verifCollisionMur(newX, newY)) {
-        	return;     
+            System.out.println("Bot collision with wall detected.");
+            return;
         }
         
         

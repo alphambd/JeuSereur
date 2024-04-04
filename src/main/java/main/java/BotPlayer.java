@@ -7,15 +7,14 @@ public class BotPlayer extends Player {
         super(initialX, initialY, speed);
     }
 
-    // Override the move method to provide automated logic instead of responding to user input
     @Override
     public void move(double angle, double distance) {
-        // Simple AI that moves the bot randomly
-        double randomAngle = Math.random() * 360; // Generate a random angle between 0 and 359
-        double randomDistance = Math.random() * 1; // Generate a random distance within some range
+        double randomAngle = Math.random() * 360;
+        double randomDistance = Math.random() * 1;
 
-        super.move(randomAngle, randomDistance); // Move the bot
-        // You can add additional logic like detecting collisions or infections
+        System.out.println("Moving bot to angle: " + randomAngle + ", distance: " + randomDistance);
+
+        super.move(randomAngle, randomDistance);
     }
 }
 

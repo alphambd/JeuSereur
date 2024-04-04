@@ -75,36 +75,44 @@ public class GameFrame extends ApplicationAdapter{
 
     private void simulateBots() {
         while (true) {
-            for (Player bot : game.getPlayers().values()) {
-                double randomAngle = Math.random() * 360;
-                bot.move(randomAngle, 1);
+            System.out.println("Simulating bot movements");
+            synchronized(players) {
+                for (Map.Entry<String, Player> entry : players.entrySet()) {
+                    Player bot = entry.getValue();
+                    if (bot instanceof BotPlayer) {
+                        double randomAngle = Math.random() * 360;
+                        double randomDistance = Math.random() * 1;
+                        bot.move(randomAngle, randomDistance);
+                    }
+                }
             }
 
             try {
                 Thread.sleep(50);
             } catch (InterruptedException e) {
                 e.printStackTrace();
+                break;
             }
         }
     }
-    
+
     @Override
     public void render () {
         Gdx.gl.glClearColor(245, 236, 236, 0);
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
 
         shapeRenderer.setProjectionMatrix(viewport.getCamera().combined);
-        
+
         // les mûrs
         drawWalls();
-        
+
         // translater l'origine du "batch" vers le centre de la fenêtre pour que coords shapeRenderer = coords batch 
         Matrix4 translationMatrix = new Matrix4();
         translationMatrix.translate(IConfig.LARGEUR_FENETRE / 2, IConfig.LONGUEUR_FENETRE / 2, 0);
         batch.setTransformMatrix(translationMatrix);
 
         play();
-        
+
         // dessiner les joueurs et le menu bas
         drawPlayers();
         drawBottomMenu();
