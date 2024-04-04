@@ -16,6 +16,8 @@ public class GameServer {
     static GameFrame gameFrame;
     static Game game;
 
+    static LwjglApplicationConfiguration config ;
+
     // Si true, empêche les joueurs de se connecter au jeu
     static boolean partieCommence = false ;
 
@@ -31,15 +33,15 @@ public class GameServer {
         Spark.webSocket("/ws", WebSocketHandler.class);
         Spark.init();
         Spark.awaitInitialization();
-        
+
+        config = new LwjglApplicationConfiguration();
+        config.title = "InfectoFoli";
+        config.width = IConfig.LARGEUR_FENETRE ;
+        config.height = IConfig.LONGUEUR_FENETRE ;
+
         game = new Game(players);
         gameFrame = new GameFrame(game);
-        
-        LwjglApplicationConfiguration config = new LwjglApplicationConfiguration();
-        config.title = "InfectoFoli";
-        config.width = IConfig.LARGEUR_FENETRE;
-        config.height = IConfig.LONGUEUR_FENETRE;
         new LwjglApplication(gameFrame, config);
-        
+
     }
 }

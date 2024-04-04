@@ -85,6 +85,11 @@ public class Game {
 				nb2infec = 10;
 			}
 		}
+		else{
+			// il n'y a qu'un seul
+			GameServer.partieCommence = false ;
+			// déclencher un scénario de victoirel
+		}
 
 		return nb2infec;
 	}
