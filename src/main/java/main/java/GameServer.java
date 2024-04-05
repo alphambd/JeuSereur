@@ -22,9 +22,7 @@ public class GameServer {
 
     public static void createBots(int numberOfBots) {
 
-
         for (int i = 0; i < numberOfBots; i++) {
-
             int x, y;
             boolean collision;
             do {
@@ -49,7 +47,6 @@ public class GameServer {
             String botId = "Bot_" + i;
             BotPlayer botPlayer = new BotPlayer(x, y, IConfig.SPEED);
             players.put(botId, botPlayer);
-
         }
     }
 
@@ -75,6 +72,6 @@ public class GameServer {
         config.height = IConfig.LONGUEUR_FENETRE;
         new LwjglApplication(gameFrame, config);
 
-        createBots(99);
+        createBots(20);
     }
 }

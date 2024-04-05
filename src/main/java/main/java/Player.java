@@ -107,7 +107,6 @@ public class Player {
 
    
         if (verifCollisionMur(newX, newY)) {
-            System.out.println("Bot collision with wall detected.");
             return;
         }
         

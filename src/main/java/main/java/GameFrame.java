@@ -75,13 +75,12 @@ public class GameFrame extends ApplicationAdapter{
 
     private void simulateBots() {
         while (true) {
-            System.out.println("Simulating bot movements");
             synchronized(players) {
                 for (Map.Entry<String, Player> entry : players.entrySet()) {
                     Player bot = entry.getValue();
                     if (bot instanceof BotPlayer) {
                         double randomAngle = Math.random() * 360;
-                        double randomDistance = Math.random() * 1;
+                        double randomDistance = Math.random() * 50;
                         bot.move(randomAngle, randomDistance);
                     }
                 }
