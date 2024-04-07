@@ -265,7 +265,7 @@ public class GameFrame extends ApplicationAdapter{
     	if(!Chrono.isRunning() && game.getLivingPlayers().size() > 0 && game.canPlay) {   // Fin d'une manche
     		
 			game.updateStatus();		
-			
+		
 			// attendre une demi seconde
 			try {
 				Thread.sleep(500);
@@ -278,6 +278,16 @@ public class GameFrame extends ApplicationAdapter{
 			Chrono.doPause();
 			game.canPlay = false;
 			game.inPause = true;
+			
+			if(game.isVictoryConditionMet()) {
+	    		System.out.println("Victoire du joueur");
+	    		Chrono.running = false;    		  
+	            Chrono.doRound(); 
+	            Chrono.stopTimer(); // Arrêt du chrono
+	            
+	            
+	    	}
+			
 			
 			// Lancement de la pause
 			Chrono.running = true;
@@ -300,7 +310,23 @@ public class GameFrame extends ApplicationAdapter{
 	    	
 	    	// relancer le timer
 			launchTimerThread();
+			
 		}
+    	
+if(!Chrono.isRunning() && game.getLivingPlayers().size() == 0 && game.canPlay) {   // Fin d'une manche
+    		
+			game.updateStatus();		
+			if(game.isVictoryConditionMet()) {
+	    		System.out.println("Victoire du joueur");
+	    		Chrono.running = false;
+	    		  Chrono.stopTimer(); // Arrêt du chrono
+	              Chrono.doRound(); // Réinitialisation du chrono pour une nouvelle manche
+	              
+	              
+	          
+	    	}
+}
+    	
     }
     
     /**

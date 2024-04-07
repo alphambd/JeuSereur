@@ -157,4 +157,12 @@ public class Game {
 		p.setCouleur(p.getColorInit());
 		p.setStatut(0);
 	}
+	
+	public boolean isVictoryConditionMet() {
+	    int nbUninfectedPlayers = Integer.parseInt(getNbUninfectedPlayers());
+	    int nbInfectedPlayers = Integer.parseInt(getNbInfectedPlayers());
+	    
+	    // Condition de victoire : un seul survivant et aucun infecté
+	    return nbUninfectedPlayers == 1 && nbInfectedPlayers == 0;
+	}
 }
