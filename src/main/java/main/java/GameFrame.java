@@ -71,6 +71,8 @@ public class GameFrame extends ApplicationAdapter{
     }
     
     
+  
+    
     @Override
     public void render () {
         Gdx.gl.glClearColor(245, 236, 236, 0);
@@ -259,6 +261,8 @@ public class GameFrame extends ApplicationAdapter{
 	    timerThread.start();
     }
     
+    
+    
     private void play() {
     	clickHandler();
     	
@@ -279,12 +283,12 @@ public class GameFrame extends ApplicationAdapter{
 			game.canPlay = false;
 			game.inPause = true;
 			
-			if(game.isVictoryConditionMet()) {
-	    		System.out.println("Victoire du joueur");
+			if(game.Victoire()) {
+	    		System.out.println("Victoire du joueur : "+game.getLivingPlayers().get(0).getNumPlayer());
 	    		Chrono.running = false;    		  
 	            Chrono.doRound(); 
 	            Chrono.stopTimer(); // Arrêt du chrono
-	            
+	           
 	            
 	    	}
 			
@@ -312,22 +316,7 @@ public class GameFrame extends ApplicationAdapter{
 			launchTimerThread();
 			
 		}
-    	
-if(!Chrono.isRunning() && game.getLivingPlayers().size() == 0 && game.canPlay) {   // Fin d'une manche
-    		
-			game.updateStatus();		
-			if(game.isVictoryConditionMet()) {
-	    		System.out.println("Victoire du joueur");
-	    		Chrono.running = false;
-	    		  Chrono.stopTimer(); // Arrêt du chrono
-	              Chrono.doRound(); // Réinitialisation du chrono pour une nouvelle manche
-	              
-	              
-	          
-	    	}
 }
-    	
-    }
     
     /**
     * Dessine un rectangle avec des coins arrondis (pas de méthode native pour ça) 
