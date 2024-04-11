@@ -283,19 +283,22 @@ public class GameFrame extends ApplicationAdapter{
 			game.canPlay = false;
 			game.inPause = true;
 			
-			if(game.Victoire()) {
-	    		System.out.println("Victoire du joueur : "+game.getLivingPlayers().get(0).getNumPlayer());
-	    		Chrono.running = false;    		  
-	            Chrono.doRound(); 
-	            Chrono.stopTimer(); // Arrêt du chrono
-	           
-	            
-	    	}
-			
-			
 			// Lancement de la pause
 			Chrono.running = true;
 			launchTimerThread();
+			
+			if(game.Victoire()) {
+	    		System.out.println("Victoire du joueur : "+game.getLivingPlayers().get(0).getNumPlayer());
+	    		Chrono.running = false;  
+	    		game.canPlay = false;
+	    		game.inPause = false;
+	            Chrono.doRound(); 
+	            Chrono.stopTimer(); // Arrêt du chrono	         	            
+	    	}
+		
+			
+			
+			
     	}
     	
     	if(!Chrono.isRunning() && game.getPlayers().size() > 1 && !game.canPlay && game.inPause) {   // Fin d'une pause
