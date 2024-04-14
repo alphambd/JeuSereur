@@ -293,10 +293,9 @@ public class GameFrame extends ApplicationAdapter{
 	    		game.canPlay = false;
 	    		game.inPause = false;
 	            Chrono.doRound(); 
-	            Chrono.stopTimer(); // Arrêt du chrono
-
-                FenetreVictoire f = new FenetreVictoire();
-
+	            Chrono.stopTimer(); 
+                FenetreVictoire f = new FenetreVictoire(game.getLivingPlayers().get(0).getNumPlayer());
+                game.getLivingPlayers().clear();
 
 	    	}
 		
