@@ -51,7 +51,7 @@ public class FenetreVictoire extends JFrame{
     	
     	 quitter.addActionListener(new ActionListener() {
              public void actionPerformed(ActionEvent e) {
-                 dispose(); // Ferme la fenêtre
+            	 System.exit(0);
              }
          });
     	
