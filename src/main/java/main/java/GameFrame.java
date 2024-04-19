@@ -69,8 +69,7 @@ public class GameFrame extends ApplicationAdapter{
         batch = new SpriteBatch();
         layout = new GlyphLayout();
         
-        try {
-        	
+        try {        	
             Music backgroundMusic = Gdx.audio.newMusic(Gdx.files.internal("public/infecto.mp3"));
             backgroundMusic.setLooping(true);
             backgroundMusic.play();
@@ -93,18 +92,19 @@ public class GameFrame extends ApplicationAdapter{
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
 
         shapeRenderer.setProjectionMatrix(viewport.getCamera().combined);
-        drawPauseFrames();
+        
         // les mûrs
         drawWalls();
+        drawPauseFrames();
         
         // translater l'origine du "batch" vers le centre de la fenêtre pour que coords shapeRenderer = coords batch 
         Matrix4 translationMatrix = new Matrix4();
         translationMatrix.translate(IConfig.LARGEUR_FENETRE / 2, IConfig.LONGUEUR_FENETRE / 2, 0);
         batch.setTransformMatrix(translationMatrix);
-
+        
         play();
         
-        // dessiner les joueurs et le menu bas
+        // dessiner les joueurs, le menu bas, le texte de la pause
         drawPlayers();
         drawBottomMenu();
         drawPauseText();
@@ -289,7 +289,6 @@ public class GameFrame extends ApplicationAdapter{
             
         	batch.begin();
             font.setColor(Color.WHITE);
-            font.getData().setScale(2f, 2.2f);	// augmenter la taille de la police
             font.draw(batch, pauseText, pauseTextCoords[0] - pauseTextCoords[0] / 5, pauseTextCoords[1] + 40);
             font.draw(batch, infoText, infoTextCoords[0] + 20, infoTextCoords[1] + 40);
             batch.end();
@@ -334,8 +333,6 @@ public class GameFrame extends ApplicationAdapter{
     	clickHandler();
 
     	if(!Chrono.isRunning() && game.getLivingPlayers().size() > 0 && game.canPlay && !game.inPause && !game.Victoire()) {   // Fin d'une manche
-
-    		
 			game.updateStatus();		
 			
 			// attendre une demi seconde
@@ -365,14 +362,9 @@ public class GameFrame extends ApplicationAdapter{
             FenetreVictoire f = new FenetreVictoire(game.getLivingPlayers().get(0).getNumPlayer());
             game.getLivingPlayers().clear();
             GameFrame.players.clear();
-            
-            
     	}
-	
-
-
+    	
     	if(!Chrono.isRunning() && game.getPlayers().size() > 1 && !game.canPlay && game.inPause && !game.Victoire()) {   // Fin d'une pause
-
     		// attendre une demi seconde
 			try {
 				Thread.sleep(500);
