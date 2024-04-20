@@ -114,7 +114,7 @@ public class Player {
                 	newY = autreY + SquareSideLength;
                 }
                 
-                return; // Sortir de la méthode après avoir détecté une collision
+                
             }
         }
         
@@ -134,10 +134,15 @@ public class Player {
     }
 
     public boolean verifCollisionMur(int newX, int newY) {
-    	if((GameFrame.murHaut.intersects(getX(), newY, getRadius(), getRadius()) ||
-    		GameFrame.murBas.intersects(getX(), newY, getRadius(), getRadius()) ) && 
-    		(GameFrame.murDroit.intersects(newX, getY(), getRadius(), getRadius()) || 
-    		GameFrame.murGauche.intersects(newX, getY(), getRadius(),getRadius())
+    	
+    	int sideLength = IConfig.SQUARESIDELENGTH;
+    	int x = getX();
+    	int y = getY();
+    	
+    	if((GameFrame.murHaut.intersects(x, newY, sideLength, sideLength) ||
+    		GameFrame.murBas.intersects(x, newY, sideLength, sideLength) ) && 
+    		(GameFrame.murDroit.intersects(newX, y, sideLength, sideLength) || 
+    		GameFrame.murGauche.intersects(newX, y, sideLength,sideLength)
         	)) {
     		return true;
     	}
@@ -146,11 +151,11 @@ public class Player {
 	    	for (Rectangle2D mur : GameFrame.murs) {
 	    		// Collision détectée
 	    		// Teste avec les deux nouvelles coordonnees d'abord
-		        if(mur.intersects(newX, newY, getRadius(),getRadius())) {
+		        if(mur.intersects(newX, newY, sideLength,sideLength)) {
 		        	// Teste chacun des coordonnées comme ça l'autre peut avoir une nouvelle valeur
 		        	// si ça ne rentre pas dans l'obstacle (ça rend le déplacement plus fluide)
-		        	if (mur.intersects(newX, getY(), getRadius(), getRadius())) {
-		    			if(mur.intersects(getX(), newY, getRadius(), getRadius())) {
+		        	if (mur.intersects(newX, y, sideLength, sideLength)) {
+		    			if(mur.intersects(x, newY, sideLength, sideLength)) {
 		    				return true ;
 		    			}else {
 		    				y = newY;
