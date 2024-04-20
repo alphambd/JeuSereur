@@ -13,6 +13,7 @@ public class Player {
 
     private final Color couleurInit ;
     private final int radius = IConfig.RADIUS ;
+    private final int SquareSideLength = IConfig.SQUARESIDELENGTH;
 
     private int peutEtreInfect;
     
@@ -96,11 +97,23 @@ public class Player {
                     Game.infectPlayer(autrePlayer);
                     this.peutEtreInfect = Chrono.getSecondes();
                     Game.healPlayer(this);
-                }/*else if ((this.getStatut() != 1 && autrePlayer.getStatut() == 1 )){
-                    Game.infectPlayer(this);
-                    Game.healPlayer(autrePlayer);
-                }*/
-                // Annuler le déplacement en restaurant les positions précédentes du joueur
+                }
+                // Calcul du glissement des joueurs : 
+                int autreX = autrePlayer.getX();
+                int autreY = autrePlayer.getY();
+                // Glissement X
+                if(newX < autreX) {
+                	newX = autreX - SquareSideLength;
+                }else {
+                	newX = autreX + SquareSideLength;
+                }
+                // Glissement Y
+                if(newY < autreY) {
+                	newY = autreY - SquareSideLength;
+                }else {
+                	newY = autreY + SquareSideLength;
+                }
+                
                 return; // Sortir de la méthode après avoir détecté une collision
             }
         }
@@ -163,13 +176,24 @@ public class Player {
 
     public boolean verifCollision(int newX, int newY, Player autrePlayer) {
         // Calculer la distance entre les centres des deux joueurs
-        int distanceX = newX - autrePlayer.getX();
+    	int autreX = autrePlayer.getX();
+    	int autreY = autrePlayer.getY();
+    	if((newX + SquareSideLength) < autreX || newX > (autreX + SquareSideLength) || (newY + SquareSideLength) < autreY || newY > (autreY + SquareSideLength)) {
+    		return false;
+    	}
+    	return true;
+
+    }
+    
+    /*
+     * 
+     *  int distanceX = newX - autrePlayer.getX();
         int distanceY = newY - autrePlayer.getY();
         double distance = Math.sqrt(distanceX * distanceX + distanceY * distanceY);
 
         // Vérifier s'ils se chevauchent
         return distance < (this.radius + autrePlayer.getRadius());
-    }
+     */
 
 
     /*

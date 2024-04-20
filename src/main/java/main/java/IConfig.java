@@ -6,6 +6,7 @@ public class IConfig {
 	public static int LONGUEUR_FENETRE = 800 ;
 	
 	public static int RADIUS = 18 ;
+	public static int SQUARESIDELENGTH = 20;
 	
 	public static double SPEED = 0.25 ;
 
@@ -16,6 +17,8 @@ public class IConfig {
 
 	public static int time = 20000;
 	public static int pauseTime = 5000;
+	
+	public static float pourcentageInfectes = 30;
 	
     public static void setSpeed(double newValue) {
         SPEED = newValue;
